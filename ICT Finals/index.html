@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container"> <!-- ----------------- Sidebar ----------------- -->
+        <div class="sidebar">
+            <h2>Hostel System</h2>
+            <nav>
+                <ul>
+                    <li class="active">Dashboard</li>
+                    <li>Students</li>
+                    <li>Rooms</li>
+                    <li>Payments</li>
+                    <li>Complaints</li>
+                    <li>Staff</li>
+                    <!-- <li>Activity</li> -->
+                    <li id="logout-btn" style="color:red;">Logout</li>
+                </ul>
+            </nav>
+        </div> <!-- ----------------- Main Content ----------------- -->
+        <div class="main-content"> <!-- ----------------- Dashboard ----------------- -->
+            <div class="tab-content active" id="dashboard-tab">
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Students</h3>
+                        <p id="total-students">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Occupied Rooms</h3>
+                        <p id="occupied-rooms">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Pending Payments</h3>
+                        <p id="Pending-Payment">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Active Complaints</h3>
+                        <p id="active-complaints">0</p>
+                    </div>
+                </div>
+            </div> <!-- ----------------- Students Tab ----------------- -->
+            <div class="tab-content" id="students-tab"> <button class="btn" id="add-student-btn">Add Student</button>
+                <table id="students-table"></table>
+            </div> <!-- ----------------- Rooms Tab ----------------- -->
+            <div class="tab-content" id="rooms-tab"> <button class="btn" id="add-room-btn">Add Room</button>
+                <table id="rooms-table"></table>
+            </div> <!-- ----------------- Payments Tab ----------------- -->
+            <div class="tab-content" id="payments-tab"> <button class="btn" id="add-Payment-btn">Add Payment</button>
+                <table id="payments-table"></table>
+            </div> <!-- ----------------- Complaints Tab ----------------- -->
+            <div class="tab-content" id="complaints-tab"> <button class="btn" id="add-complaint-btn">Add
+                    Complaint</button>
+                <table id="complaints-table"></table>
+            </div> <!-- ----------------- Staff Tab ----------------- -->
+            <div class="tab-content" id="staff-tab"> <button class="btn" id="add-staff-btn">Add Staff</button>
+                <table id="staff-table"></table>
+            </div> <!-- ----------------- Activity Tab ----------------- -->
+            <!-- <div class="tab-content" id="activity-tab">
+                <ul id="activity-list" class="activity-list"></ul>
+            </div> -->
+        </div>
+    </div> <!-- ----------------- Modals ----------------- --> <!-- Add Student Modal -->
+    <div class="modal" id="add-student-modal">
+        <div class="modal-content"> <span class="close-modal">&times;</span>
+            <h3>Add Student</h3>
+            <form id="add-student-form"> <input type="text" id="student-name" placeholder="Name" required> <input
+                    type="email" id="student-email" placeholder="Email" required> <input type="text" id="student-phone"
+                    placeholder="Phone" required> <select id="student-room" required></select> <input type="date"
+                    id="student-dob" required> <input type="text" id="student-address" placeholder="Address"> <select
+                    id="student-gender">
+                    <option value="">Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select> <button class="btn" type="submit">Add Student</button> </form>
+        </div>
+    </div> <!-- Add Room Modal -->
+    <div class="modal" id="add-room-modal">
+        <div class="modal-content"> <span class="close-modal">&times;</span>
+            <h3>Add Room</h3>
+            <form id="add-room-form"> <input type="text" id="room-number" placeholder="Room Number" required> <select
+                    id="room-type" required>
+                    <option value="">Type</option>
+                    <option value="Single">Single</option>
+                    <option value="Double">Double</option>
+                    <option value="Dormitory">Dormitory</option>
+                </select> <input type="number" id="room-capacity" placeholder="Capacity" required> <input type="number"
+                    id="room-price" placeholder="Price"> <select id="room-status" required>
+                    <option value="Available">Available</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select> <button class="btn" type="submit">Add Room</button> </form>
+        </div>
+    </div> <!-- Add Payment Modal -->
+ <div class="modal" id="add-Payment-modal">
+    <div class="modal-content"> 
+        <span class="close-modal">&times;</span>
+        <h3>Add Payment</h3>
+        <form id="add-payment-form"> 
+            <input type="text" id="payment-student" placeholder="Student Name" required>
+            <input type="number" id="payment-amount" placeholder="Amount" required> 
+            <input type="date" id="payment-date" required> 
+            
+            <select id="payment-method" required>
+                <option value="">Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+            
+            <select id="payment-status" required>
+                <option value="">Payment Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+            
+            <input type="text" id="payment-description" placeholder="Description"> 
+            <button class="btn" type="submit">Add Payment</button> 
+        </form>
+    </div>
+</div> <!-- Add Complaint Modal -->
+  <div class="modal" id="add-complaint-modal">
+        <div class="modal-content"> <span class="close-modal">&times;</span>
+            <h3>Add Complaint</h3>
+            <form id="add-complaint-form"> <input type="text" id="complaint-student" placeholder="Student Name"
+                    required> <input type="text" id="complaint-issue" placeholder="Issue" required> <input type="date"
+                    id="complaint-date" required> <select id="complaint-status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                </select> <button class="btn" type="submit">Add Complaint</button> </form>
+        </div>
+    </div> <!-- Add Staff Modal -->
+    <div class="modal" id="add-staff-modal">
+        <div class="modal-content"> <span class="close-modal">&times;</span>
+            <h3>Add Staff</h3>
+            <form id="add-staff-form"> <input type="text" id="staff-name" placeholder="Name" required> <input
+                    type="text" id="staff-position" placeholder="Position" required> <input type="text" id="staff-phone"
+                    placeholder="Phone" required> <input type="email" id="staff-email" placeholder="Email" required>
+                <input type="text" id="staff-shift" placeholder="Shift"> <input type="number" id="staff-salary"
+                    placeholder="Salary"> <button class="btn" type="submit">Add Staff</button> </form>
+        </div>
+    </div>
+    <script>
+    if (localStorage.getItem("adminLoggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+</script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
